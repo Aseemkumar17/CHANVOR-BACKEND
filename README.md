@@ -34,14 +34,12 @@ $ npm install
 ## Compile and run the project
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
+# development with watch mode
 $ npm run start:dev
 
-# production mode
-$ npm run start:prod
+# build and start
+$ npm run build
+$ npm run start
 ```
 
 ## Run tests
@@ -58,6 +56,10 @@ $ npm run test:cov
 ```
 
 ## Deployment
+
+On Render, use `npm ci --include=dev && npm run build` as the build command and
+`npm run start:prod` as the start command. The start command runs the compiled
+`dist/main.js`.
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
 
