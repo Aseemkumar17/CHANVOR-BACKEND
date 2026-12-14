@@ -22,7 +22,6 @@ async function bootstrap() {
     .setTitle('Chanvor API')
     .setVersion('1.0')
     .addBearerAuth()
-    .addApiKey({ type: 'apiKey', in: 'header', name: 'x-api-key' }, 'admin-key')
     .build();
   SwaggerModule.setup('docs', app, () =>
     SwaggerModule.createDocument(app, swaggerConfig),

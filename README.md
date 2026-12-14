@@ -130,9 +130,7 @@ Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 ## Product API
 
 Product IDs are MongoDB ObjectIds. Send JSON for create, update, and status
-requests. Production write requests require the `x-api-key` header with the
-server-side `PRODUCT_ADMIN_KEY`. Keep that key on the server or in your API
-client, outside browser code.
+requests.
 
 | Method | Path | Input |
 | --- | --- | --- |
@@ -154,9 +152,7 @@ For hosted images, store the public URL in the same array.
 
 Push the project to a Git repository and connect it as a Blueprint in
 Render. The included `render.yaml` builds and starts the API on a Free web
-service. Supply `MONGO_URL` for a MongoDB instance reachable from Render and
-get the generated `PRODUCT_ADMIN_KEY` from the service's environment
-settings. Render provides the public base URL. Free services can sleep
+service. Supply `MONGO_URL` for a MongoDB instance reachable from Render. Render provides the public base URL. Free services can sleep
 between requests. Render Free resets local uploads after restarts, redeploys,
 and spin-downs. For persistent uploads with free hosting, store images in an
 external object store and save their public URLs in `product_image`. Vercel
@@ -165,8 +161,7 @@ Blob has included storage for eligible Hobby usage.
 ## Hero Banner API
 
 `image_video` stores an image or video reference as a string. The
-`is_active` field defaults to `true`. Write requests use the same
-`x-api-key` header as product writes.
+`is_active` field defaults to `true`.
 
 | Method | Path | Input |
 | --- | --- | --- |

@@ -9,7 +9,6 @@ import {
   Patch,
   Post,
   Query,
-  UseGuards,
 } from '@nestjs/common';
 import {
   ApiBody,
@@ -18,10 +17,8 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiQuery,
-  ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
-import { ProductWriteGuard } from '../product/product-write.guard.js';
 import { UpdateStatusDto } from '../common/update-status.dto.js';
 import { CreateHeroBannerDto, UpdateHeroBannerDto } from './hero-banner.dto.js';
 import { HeroBannerService } from './hero-banner.service.js';
@@ -51,8 +48,6 @@ export class HeroBannerController {
   constructor(private readonly banners: HeroBannerService) {}
 
   @Post()
-  @UseGuards(ProductWriteGuard)
-  @ApiSecurity('admin-key')
   @ApiOperation({ summary: 'Create a hero banner' })
   @ApiBody({ type: CreateHeroBannerDto })
   @ApiCreatedResponse({ schema: bannerResponse })
@@ -79,8 +74,6 @@ export class HeroBannerController {
   }
 
   @Patch(':id')
-  @UseGuards(ProductWriteGuard)
-  @ApiSecurity('admin-key')
   @ApiOperation({ summary: 'Update a hero banner' })
   @ApiBody({ type: UpdateHeroBannerDto })
   @ApiOkResponse({ schema: bannerResponse })
@@ -89,8 +82,6 @@ export class HeroBannerController {
   }
 
   @Patch(':id/status')
-  @UseGuards(ProductWriteGuard)
-  @ApiSecurity('admin-key')
   @ApiOperation({ summary: 'Activate or deactivate a hero banner' })
   @ApiBody({ type: UpdateStatusDto })
   @ApiOkResponse({ schema: bannerResponse })
@@ -99,9 +90,7 @@ export class HeroBannerController {
   }
 
   @Delete(':id')
-  @UseGuards(ProductWriteGuard)
   @HttpCode(204)
-  @ApiSecurity('admin-key')
   @ApiOperation({ summary: 'Delete a hero banner' })
   @ApiNoContentResponse()
   remove(@Param('id') id: string) {

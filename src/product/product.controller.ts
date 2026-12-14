@@ -13,7 +13,6 @@ import {
   FileTypeValidator,
   ParseFilePipe,
   UploadedFile,
-  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -24,14 +23,12 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiQuery,
-  ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
 import { ProductService } from './product.service.js';
 import { UpdateStatusDto } from '../common/update-status.dto.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
-import { ProductWriteGuard } from './product-write.guard.js';
 import { saveProductMedia } from './product-image-storage.js';
 
 const maxProductImageBytes = 5 * 1024 * 1024;
@@ -86,9 +83,7 @@ export class ProductController {
   @Post()
   @ApiCreatedResponse({ schema: productResponse })
   @ApiOperation({ summary: 'Create a product' })
-  @ApiSecurity('admin-key')
   @ApiBody({ type: CreateProductDto })
-  @UseGuards(ProductWriteGuard)
   create(@Body() body: CreateProductDto) {
     return this.productService.create(body);
   }
@@ -121,9 +116,7 @@ export class ProductController {
   @Patch(':id')
   @ApiOkResponse({ schema: productResponse })
   @ApiOperation({ summary: 'Update a product' })
-  @ApiSecurity('admin-key')
   @ApiBody({ type: UpdateProductDto })
-  @UseGuards(ProductWriteGuard)
   update(@Param('id') id: string, @Body() body: UpdateProductDto) {
     return this.productService.update(id, body);
   }
@@ -131,17 +124,13 @@ export class ProductController {
   @Patch(':id/status')
   @ApiOkResponse({ schema: productResponse })
   @ApiOperation({ summary: 'Activate or deactivate a product' })
-  @ApiSecurity('admin-key')
   @ApiBody({ type: UpdateStatusDto })
-  @UseGuards(ProductWriteGuard)
   setActive(@Param('id') id: string, @Body() body: UpdateStatusDto) {
     return this.productService.setActive(id, body.is_active);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a product' })
-  @ApiSecurity('admin-key')
-  @UseGuards(ProductWriteGuard)
   @HttpCode(204)
   remove(@Param('id') id: string) {
     return this.productService.remove(id);
@@ -152,7 +141,6 @@ export class ProductController {
     summary: 'Upload a product image or video',
     description: 'JPEG, PNG, GIF, WebP, MP4, WebM or MOV, up to 5 MiB.',
   })
-  @ApiSecurity('admin-key')
   @ApiConsumes('multipart/form-data')
   @ApiCreatedResponse({
     schema: {
@@ -167,7 +155,6 @@ export class ProductController {
       properties: { image: { type: 'string', format: 'binary' } },
     },
   })
-  @UseGuards(ProductWriteGuard)
   @UseInterceptors(
     FileInterceptor('image', {
       // Leave room for the exact maximum across multipart boundary handling.

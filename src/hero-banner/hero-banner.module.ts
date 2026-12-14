@@ -3,7 +3,6 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { HeroBannerController } from './hero-banner.controller.js';
 import { HeroBanner, HeroBannerSchema } from './hero-banner.schema.js';
 import { HeroBannerService } from './hero-banner.service.js';
-import { ProductWriteGuard } from '../product/product-write.guard.js';
 
 @Module({
   imports: [
@@ -12,6 +11,6 @@ import { ProductWriteGuard } from '../product/product-write.guard.js';
     ]),
   ],
   controllers: [HeroBannerController],
-  providers: [HeroBannerService, ProductWriteGuard],
+  providers: [HeroBannerService],
 })
 export class HeroBannerModule {}
